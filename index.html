@@ -3,448 +3,441 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Breath Hold Trainer — Apnea Training Companion</title>
-<meta name="description" content="Structured CO2/O2 breath-hold tables, guided lung warmups, benchmark assessments, and land &amp; pool WODs — build your own custom training tables too.">
+<title>Breath Hold Trainer: apnea and underwater fitness training</title>
+<meta name="description" content="Structured CO2/O2 breath-hold tables, guided lung warmups, benchmark assessments, and land &amp; pool WODs. Build your own custom training tables too.">
+<meta name="theme-color" content="#e4eeee">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Breath Hold Trainer">
+<meta property="og:description" content="Breath-hold tables, lung warmups, assessments, and land and pool workouts for iPhone and Android.">
+<meta property="og:url" content="https://sightsinsound.com/breath-hold-trainer-site/">
+<meta property="og:image" content="https://sightsinsound.com/breath-hold-trainer-site/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/app-icon.png">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/photos/hero.webp" as="image">
 <style>
+  @font-face {
+    font-family: Archivo;
+    src: url(assets/fonts/archivo.woff2) format("woff2");
+    font-weight: 100 900;
+    font-stretch: 62% 125%;
+    font-display: swap;
+  }
   :root {
-    --accent: #48E0D0;
-    --accent2: #7A5CFF;
-    --mint: #5CFF9E;
-    --gold1: #FFCB6B;
-    --gold2: #FF8A3D;
-    --bg: #0B0A1F;
-    --card: rgba(255,255,255,0.05);
-    --card-border: rgba(255,255,255,0.14);
-    --text: #F4F4FA;
-    --text-dim: rgba(244,244,250,0.65);
+    color-scheme: light;
+    --ice: #e4eeee;
+    --ink: #04191f;
+    --ink-2: #0b2a32;
+    --pool: #3ccbd9;
+    --rope: #f43f14;       /* lane-rope red: holds, headlines, the one hot colour */
+    --dim: #48606a;
+    --dim-on-ink: #a9c3c9;
+    --gutter: max(5vw, 20px);
+    --wide: 1320px;
   }
-  * { box-sizing: border-box; }
-  html, body {
-    margin: 0;
-    padding: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    scroll-behavior: smooth;
-  }
+  * { box-sizing: border-box; min-width: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body {
-    background:
-      radial-gradient(circle at 50% -10%, rgba(122,92,255,0.35), transparent 55%),
-      radial-gradient(circle at 85% 20%, rgba(72,224,208,0.18), transparent 45%),
-      var(--bg);
-  }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
-
-  /* Hero */
-  header.hero { padding: 72px 24px 56px; text-align: center; }
-  .icon {
-    width: 108px;
-    height: 108px;
-    border-radius: 26px;
-    box-shadow: 0 12px 40px rgba(72,224,208,0.25), 0 4px 18px rgba(0,0,0,0.4);
-    margin-bottom: 22px;
-  }
-  h1 {
-    font-size: clamp(2rem, 5vw, 3rem);
-    margin: 0 0 12px;
-    background: linear-gradient(90deg, var(--accent), var(--accent2));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    letter-spacing: -0.02em;
-  }
-  .tagline {
-    font-size: 1.15rem;
-    color: var(--text-dim);
-    max-width: 560px;
-    margin: 0 auto 34px;
-    line-height: 1.5;
-  }
-  .store-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-    justify-content: center;
-  }
-  .store-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 11px;
-    min-width: 195px;
-    padding: 10px 20px;
-    border-radius: 13px;
-    text-decoration: none;
-    background: #000;
-    border: 1px solid rgba(255,255,255,0.28);
-    color: #fff;
-    transition: transform 0.15s ease, border-color 0.15s ease;
-  }
-  .store-badge:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.6); }
-  .store-badge__logo { width: 26px; height: 26px; flex-shrink: 0; }
-  .store-badge__text { display: flex; flex-direction: column; line-height: 1.15; text-align: left; }
-  .store-badge__text small {
-    font-size: 0.62rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    opacity: 0.82;
-  }
-  .store-badge__text strong { font-size: 1.18rem; font-weight: 600; letter-spacing: -0.01em; }
-
-  /* Phone frame */
-  .phone {
-    border-radius: 30px;
-    background: #0c0c12;
-    padding: 7px;
-    box-shadow: 0 22px 55px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.09);
-  }
-  .phone img { display: block; width: 100%; border-radius: 24px; }
-
-  /* Hero device trio */
-  .hero-shots {
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    margin-top: 56px;
-  }
-  .hero-shots .phone { margin: 0 -20px; }
-  .hero-shots .phone.center { width: 210px; z-index: 3; }
-  .hero-shots .phone.side { width: 176px; z-index: 2; }
-  .hero-shots .phone.left { transform: rotate(-7deg) translateY(20px); }
-  .hero-shots .phone.right { transform: rotate(7deg) translateY(20px); }
-
-  /* Screenshot gallery */
-  .gallery {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 30px 22px;
-    align-items: start;
-  }
-  .gallery figure { margin: 0; text-align: center; }
-  .gallery .phone { max-width: 232px; margin: 0 auto; }
-  .gallery figcaption {
-    margin-top: 14px;
-    color: var(--text-dim);
-    font-size: 0.92rem;
-    font-weight: 600;
-  }
-
-  @media (max-width: 560px) {
-    .hero-shots .phone.side { display: none; }
-    .hero-shots .phone.center { width: 240px; margin: 0; }
-  }
-
-  /* Update history */
-  .updates-panel {
-    max-height: 560px;
-    overflow-y: auto;
-    border: 1px solid var(--card-border);
-    border-radius: 20px;
-    background: var(--card);
-    padding: 6px 8px;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(122,92,255,0.5) transparent;
-  }
-  .updates-panel::-webkit-scrollbar { width: 8px; }
-  .updates-panel::-webkit-scrollbar-track { background: transparent; }
-  .updates-panel::-webkit-scrollbar-thumb {
-    background: rgba(122,92,255,0.45);
-    border-radius: 8px;
-  }
-  .updates-panel::-webkit-scrollbar-thumb:hover { background: rgba(122,92,255,0.7); }
-
-  .update-row {
-    display: grid;
-    grid-template-columns: 108px 1fr;
-    gap: 20px;
-    padding: 20px 18px;
-    border-bottom: 1px solid rgba(255,255,255,0.06);
-  }
-  .update-row:last-child { border-bottom: none; }
-  .update-meta {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-  }
-  .update-version {
-    display: inline-block;
-    font-weight: 800;
-    font-size: 0.95rem;
-    padding: 4px 10px;
-    border-radius: 8px;
-    color: #08111a;
-    background: linear-gradient(90deg, var(--accent), var(--accent2));
-    white-space: nowrap;
-  }
-  .update-version.latest {
-    background: linear-gradient(90deg, var(--gold1), var(--gold2));
-  }
-  .update-date { font-size: 0.78rem; color: var(--text-dim); }
-  .update-body h4 {
-    margin: 0 0 6px;
-    font-size: 0.98rem;
-    color: var(--text);
-  }
-  .update-body p, .update-body ul {
     margin: 0;
-    color: var(--text-dim);
-    font-size: 0.9rem;
-    line-height: 1.55;
+    background: var(--ice);
+    color: var(--ink);
+    font: 400 17px/1.55 Archivo, "Helvetica Neue", Arial, sans-serif;
+    overflow-x: clip;
   }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--rope); outline-offset: 3px; }
+  .band { padding: clamp(64px, 8vw, 120px) var(--gutter); }
+  .wrap { max-width: var(--wide); margin: 0 auto; }
+  h1, h2 { font-weight: 900; font-stretch: 125%; margin: 0; }
+  h2 { font-size: clamp(32px, 4.6vw, 64px); line-height: 1; letter-spacing: -.025em; text-wrap: balance; }
+  h3 { font-weight: 800; font-stretch: 112%; margin: 0; }
+  p { margin: 0; }
+  .lead { max-width: 54ch; margin-top: 18px; font-size: clamp(17px, 1.4vw, 20px); color: var(--dim); }
+
+  /* Nav */
+  nav {
+    position: absolute; inset: 0 0 auto; z-index: 5;
+    display: flex; align-items: center; gap: 28px;
+    padding: 18px var(--gutter);
+    font-weight: 650;
+  }
+  nav img { width: 44px; height: 44px; border-radius: 11px; }
+  nav a { text-decoration: none; padding: 10px 0; }
+  nav a:not(:first-child):hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+  nav a:first-child { margin-right: auto; padding: 0; }
+
+  /* Hero: the photo is multiplied over the lettering, so the swimmer
+     walks in front of the name without needing a cut-out. */
+  .hero {
+    position: relative; isolation: isolate; overflow: hidden;
+    min-height: min(100svh, 940px);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 96px var(--gutter) clamp(28px, 4vw, 56px);
+    background: var(--ice);
+  }
+  .hero h1 {
+    position: relative; z-index: 0;
+    font-size: min(10.8vw, 21svh, 190px);
+    line-height: .84; letter-spacing: -.045em;
+    text-transform: uppercase; color: var(--rope);
+    margin-left: -.03em;
+  }
+  .hero h1 span { display: block; animation: rise .8s cubic-bezier(.2, .8, .2, 1) backwards; }
+  .hero h1 span:nth-child(2) { animation-delay: .08s; }
+  .hero h1 span:nth-child(3) { animation-delay: .16s; }
+  @keyframes rise { from { transform: translateY(40%); opacity: 0; } }
+  .hero-photo {
+    position: absolute; z-index: 1; pointer-events: none;
+    right: -5%; top: 0; height: 100%; width: 62%; max-width: none;
+    object-fit: cover; object-position: 50% 30%;
+    mix-blend-mode: multiply;
+    -webkit-mask: linear-gradient(90deg, transparent, #000 34%), linear-gradient(transparent 30px, #000 170px);
+    -webkit-mask-composite: source-in;
+    mask: linear-gradient(90deg, transparent, #000 34%), linear-gradient(transparent 30px, #000 170px);
+    mask-composite: intersect;
+  }
+  .hero-foot { position: relative; z-index: 2; margin-top: clamp(24px, 3vw, 40px); }
+  .tagline { max-width: 31ch; font-size: clamp(18px, 1.65vw, 24px); line-height: 1.35; font-weight: 550; }
+
+  .store-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .store-badge {
+    display: inline-flex; align-items: center; gap: 11px;
+    min-height: 58px; padding: 9px 22px 9px 18px;
+    background: var(--ink); color: #fff;
+    border-radius: 10px; text-decoration: none;
+    transition: transform .15s;
+  }
+  .store-badge:hover { transform: translateY(-3px); }
+  .store-badge svg { width: 26px; height: 26px; flex: none; }
+  .store-badge small { display: block; font-size: 13px; line-height: 1.2; }
+  .store-badge strong { display: block; font-size: 19px; line-height: 1.15; font-weight: 700; }
+
+  /* Table builder: every round is a swim lane */
+  .tables { background: var(--ink); color: #fff; }
+  .tables .lead { color: var(--dim-on-ink); }
+  .builder { display: grid; grid-template-columns: minmax(270px, 340px) 1fr; gap: clamp(32px, 5vw, 80px); margin-top: clamp(36px, 4vw, 60px); }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; border: 2px solid #fff; border-radius: 10px; overflow: hidden; }
+  .seg button { min-height: 50px; border: 0; background: none; color: #fff; font: inherit; font-weight: 750; cursor: pointer; }
+  .seg button[aria-pressed=true] { background: #fff; color: var(--ink); }
+  .seg button:focus-visible { outline-offset: -5px; }
+  .field { display: block; margin-top: 28px; }
+  .field span { display: flex; justify-content: space-between; align-items: baseline; font-weight: 600; }
+  .field output { font-size: 34px; line-height: 1; font-weight: 850; font-stretch: 115%; font-variant-numeric: tabular-nums; }
+  input[type=range] { appearance: none; -webkit-appearance: none; width: 100%; height: 44px; margin: 0; background: none; cursor: grab; }
+  input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--rope) var(--fill, 50%), #31515a 0); }
+  input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: #31515a; }
+  input[type=range]::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--rope); }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -11px; border-radius: 50%; background: #fff; }
+  input[type=range]::-moz-range-thumb { width: 28px; height: 28px; border: 0; border-radius: 50%; background: #fff; }
+  .explain { margin-top: 16px; color: var(--dim-on-ink); min-height: 6.2em; }
+
+  .readout { display: flex; align-items: flex-end; gap: 8px 28px; flex-wrap: wrap; margin-bottom: 22px; }
+  .clock { font-size: clamp(76px, 10vw, 148px); line-height: .8; font-weight: 900; font-stretch: 125%; letter-spacing: -.05em; font-variant-numeric: tabular-nums; min-width: 2.75em; }
+  .phase { font-size: 20px; line-height: 1.25; font-weight: 750; }
+  .phase small { display: block; font-size: 16px; font-weight: 450; color: var(--dim-on-ink); }
+  .is-hold .clock { color: var(--rope); }
+  .is-rest .clock { color: var(--pool); }
+  .play { margin-left: auto; min-height: 48px; padding: 0 20px; border: 2px solid #fff; border-radius: 10px; background: none; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .play:hover { background: #fff; color: var(--ink); }
+  .lanes { list-style: none; margin: 0; padding: 0; }
+  .lanes li { display: grid; grid-template-columns: 34px 1fr; align-items: center; height: 46px; border-top: 3px dotted #31515a; font-variant-numeric: tabular-nums; }
+  .lanes li:last-child { border-bottom: 3px dotted #31515a; }
+  .lanes b { font-weight: 800; color: var(--dim-on-ink); }
+  .lane { position: relative; display: flex; gap: 3px; height: 24px; padding-right: 44px; }
+  .bar { position: relative; height: 100%; border-radius: 3px; background: var(--rope); transition: flex-basis .25s; flex: 0 0 auto; }
+  .bar.rest { background: var(--pool); }
+  .bar i { position: absolute; left: 8px; top: 0; font-style: normal; font-size: 14px; line-height: 24px; font-weight: 750; color: var(--ink); }
+  .bar.tiny i { left: calc(100% + 8px); color: #fff; }
+  .bar::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--ink); opacity: .62; transform-origin: right; transform: scaleX(var(--left, 0)); }
+  .bar i { z-index: 1; }
+  .running .bar { --left: 1; }
+  .running .bar:not(.on):not(.done) i { color: #fff; }
+  .key { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: 16px; color: var(--dim-on-ink); font-size: 15px; }
+  .key span::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 8px; border-radius: 3px; vertical-align: -2px; background: var(--rope); }
+  .key span + span::before { background: var(--pool); }
+
+  /* Workouts */
+  .work { display: grid; grid-template-columns: 1.15fr 1fr 1fr; }
+  .work article { padding: clamp(28px, 3vw, 48px); display: flex; flex-direction: column; min-height: 720px; }
+  .work h2 { font-size: clamp(30px, 3.1vw, 48px); }
+  .work article > p { margin-top: 14px; }
+  .premium { align-self: flex-start; margin-top: 16px; padding: 3px 10px; border: 2px solid; border-radius: 6px; font-size: 14px; font-weight: 700; }
+  .wod { margin-top: auto; padding-top: 32px; }
+  .wod h3 { font-size: 20px; margin-bottom: 10px; }
+  .wod ul { list-style: none; margin: 0; padding: 0; }
+  .wod li { padding: 9px 0; border-top: 2px solid; font-size: 18px; font-weight: 600; line-height: 1.3; }
+  .w-pool { position: relative; isolation: isolate; color: #fff; background: var(--ink); }
+  .w-pool > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+  .w-pool::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(4,25,31,.86), rgba(4,25,31,.5) 30%, rgba(4,25,31,.12) 48%, rgba(4,25,31,.86) 72%); }
+  .w-land { background: var(--rope); color: var(--ink); }
+  .w-land .wod li { font-size: clamp(20px, 1.9vw, 27px); padding: 14px 0; }
+  .w-deck { background: #fff; }
+  .draw { margin-top: auto; padding-top: 28px; text-align: center; }
+  .stack { position: relative; width: min(230px, 70%); margin: 0 auto; aspect-ratio: var(--ar, 2/3); }
+  .stack img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 12px; box-shadow: 0 8px 22px rgba(4,25,31,.28); transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+  .stack img:nth-child(1) { transform: rotate(-9deg) translateX(-9%); }
+  .stack img:nth-child(2) { transform: rotate(7deg) translateX(8%); }
+  .stack img.deal { animation: deal .4s cubic-bezier(.2, .8, .2, 1); }
+  @keyframes deal { from { transform: translate(70%, -14%) rotate(20deg); opacity: 0; } }
+  .reps { margin: 24px 0 14px; font-size: 26px; line-height: 1.1; font-weight: 850; font-stretch: 115%; }
+  .solid { min-height: 50px; padding: 0 24px; border: 0; border-radius: 10px; background: var(--ink); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .solid:hover { background: var(--rope); color: var(--ink); }
+
+  /* Feature list */
+  .kit { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 6vw, 100px); align-items: stretch; }
+  .kit-photo { position: relative; min-height: 420px; }
+  .kit-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; }
+  .kit dl { margin: clamp(28px, 3vw, 44px) 0 0; }
+  .kit dl div { display: grid; grid-template-columns: 92px 1fr; gap: 0 20px; padding: 20px 0; border-top: 3px solid var(--ink); }
+  .kit .n { grid-row: span 2; font-size: 60px; line-height: .9; font-weight: 900; font-stretch: 125%; letter-spacing: -.05em; color: var(--rope); }
+  .kit .n svg { display: block; width: 54px; height: 54px; }
+  .kit dt { font-size: 21px; line-height: 1.2; font-weight: 800; font-stretch: 112%; }
+  .kit dd { margin: 6px 0 0; color: var(--dim); }
+
+  /* Screens */
+  .screens { background: var(--pool); padding-inline: 0; }
+  .screens .wrap { padding: 0 var(--gutter); max-width: calc(var(--wide) + 2 * var(--gutter)); }
+  .reel { display: flex; gap: clamp(18px, 2.2vw, 32px); margin: 0; padding: clamp(32px, 4vw, 56px) max(var(--gutter), calc((100vw - var(--wide)) / 2)) 24px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); scrollbar-color: var(--ink) transparent; }
+  .reel figure { flex: 0 0 clamp(210px, 19vw, 262px); margin: 0; scroll-snap-align: start; }
+  .phone { padding: 7px; border-radius: 32px; background: var(--ink); }
+  .phone img { width: 100%; aspect-ratio: 554 / 1200; object-fit: cover; border-radius: 25px; }
+  .reel figcaption { margin-top: 14px; font-weight: 750; text-align: center; }
+
+  /* Game */
+  .game { display: grid; grid-template-columns: 7fr 5fr; background: #0d6f78; color: #fff; }
+  .game img { width: 100%; height: 100%; max-height: 620px; object-fit: cover; object-position: 50% 78%; image-rendering: pixelated; }
+  .game div { align-self: center; padding: clamp(40px, 5vw, 80px) var(--gutter) clamp(40px, 5vw, 80px) clamp(24px, 4vw, 64px); }
+  .game p { margin-top: 18px; max-width: 44ch; font-size: 18px; }
+
+  /* Safety: pool-deck tile sign */
+  .safety { background: #fff; }
+  .sign { display: grid; grid-template-columns: auto 1fr; gap: clamp(24px, 5vw, 80px); align-items: center; }
+  .tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; padding: 4px; background: #b9cccf; width: clamp(280px, 40vw, 560px); }
+  .tiles span { aspect-ratio: 1; display: grid; place-items: center; background: #fff; color: var(--ink); font-size: clamp(34px, 5.2vw, 76px); line-height: 1; font-weight: 900; font-stretch: 110%; }
+  .tiles .r { background: var(--rope); }
+  .safety p { margin-top: 18px; max-width: 58ch; font-size: 18px; }
+
+  /* Update history (markup is edited by the release script: keep class names) */
+  .updates-panel { max-height: 620px; overflow-y: auto; margin-top: 36px; border-block: 3px solid var(--ink); scrollbar-color: var(--ink) transparent; }
+  .update-row { display: grid; grid-template-columns: 170px 1fr; gap: 28px; padding: 24px 16px 24px 0; border-bottom: 1px solid #b3c6c9; }
+  .update-row:last-child { border-bottom: 0; }
+  .update-version { display: block; font-size: 30px; line-height: 1; font-weight: 900; font-stretch: 120%; letter-spacing: -.03em; }
+  .update-version.latest { color: #cf2f08; }
+  .update-date { display: block; margin-top: 6px; font-size: 15px; color: var(--dim); }
+  .update-body h4 { margin: 0 0 6px; font-size: 19px; line-height: 1.25; font-weight: 750; }
+  .update-body p, .update-body ul { max-width: 76ch; margin: 0; font-size: 16px; color: var(--dim); }
   .update-body ul { padding-left: 18px; }
-  .update-body li { margin-bottom: 3px; }
-  .update-badge {
-    display: inline-block;
-    font-size: 0.62rem;
-    font-weight: 800;
-    letter-spacing: 0.05em;
-    color: #08111a;
-    background: var(--mint);
-    padding: 2px 7px;
-    border-radius: 6px;
-    margin-left: 8px;
-    vertical-align: middle;
-  }
+  .update-badge { margin-left: 8px; padding: 2px 8px; border-radius: 5px; background: var(--rope); font-size: 13px; }
 
-  @media (max-width: 560px) {
-    .update-row { grid-template-columns: 1fr; gap: 8px; }
-    .update-meta { flex-direction: row; align-items: center; }
-    .updates-panel { max-height: 480px; }
-  }
+  /* Close */
+  .close { position: relative; isolation: isolate; overflow: hidden; min-height: 620px; display: flex; align-items: flex-end; color: #fff; background: var(--ink); }
+  .close > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 80%; }
+  .close::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(4,25,31,.05) 30%, rgba(4,25,31,.88)); }
+  .close .wrap { width: 100%; }
+  footer { display: flex; flex-wrap: wrap; gap: 6px 28px; padding: 28px var(--gutter) 36px; background: var(--ink); color: var(--dim-on-ink); font-size: 15px; }
+  footer a { padding: 8px 0; color: #fff; }
+  footer div { padding: 8px 0; margin-right: auto; }
 
-  /* Section headings */
-  h2 {
-    font-size: 1.7rem;
-    margin: 0 0 8px;
-    letter-spacing: -0.01em;
+  @media (max-width: 980px) {
+    .builder, .kit { grid-template-columns: 1fr; }
+    .explain { min-height: 0; }
+    .work { grid-template-columns: 1fr 1fr; }
+    .w-pool { grid-column: 1 / -1; }
+    .work article { min-height: 560px; }
+    .work .w-pool { min-height: 760px; }
+    .kit-photo { order: 2; min-height: 0; aspect-ratio: 4 / 3; }
+    .sign { grid-template-columns: 1fr; }
   }
-  .section-sub {
-    color: var(--text-dim);
-    margin: 0 0 32px;
-    max-width: 640px;
+  @media (max-width: 700px) {
+    nav { gap: 20px; font-size: 16px; }
+    nav a.opt { display: none; }
+    .hero { min-height: 0; padding-top: 88px; justify-content: flex-start; }
+    .hero h1 { font-size: 16.4vw; }
+    .hero-photo { position: relative; right: auto; width: calc(100% + 2 * var(--gutter)); max-width: none; height: 100vw; margin: -15vw calc(-1 * var(--gutter)) 0; object-position: 50% 0;
+      -webkit-mask: linear-gradient(transparent, #000 16%, #000 76%, transparent); mask: linear-gradient(transparent, #000 16%, #000 76%, transparent); }
+    .hero-foot { margin-top: -2vw; }
+    .tagline { max-width: none; }
+    .store-row { flex-wrap: nowrap; gap: 10px; }
+    .store-badge { flex: 1; padding: 8px 10px; gap: 8px; }
+    .store-badge strong { font-size: 16px; white-space: nowrap; }
+    .play { margin-left: 0; width: 100%; margin-top: 12px; }
+    .work, .game { grid-template-columns: 1fr; }
+    .work article { min-height: 0; }
+    .wod { padding-top: 36px; }
+    .kit dl div { grid-template-columns: 68px 1fr; gap: 0 14px; }
+    .kit .n { font-size: 48px; }
+    .kit .n svg { width: 44px; height: 44px; }
+    .game img { aspect-ratio: 5 / 4; }
+    .game div { padding-inline: var(--gutter); }
+    .tiles { width: 100%; }
+    .tiles span { font-size: 13vw; }
+    .update-row { grid-template-columns: 1fr; gap: 12px; }
+    .update-meta { display: flex; align-items: baseline; gap: 12px; }
   }
-  section { padding: 56px 0; }
-  section + section { border-top: 1px solid rgba(255,255,255,0.06); }
-
-  /* Feature grid */
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 18px;
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
   }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--card-border);
-    border-radius: 18px;
-    padding: 22px;
-  }
-  .card .badge {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 14px;
-    background: linear-gradient(135deg, rgba(72,224,208,0.35), rgba(122,92,255,0.35));
-  }
-  .card .badge svg { width: 20px; height: 20px; }
-  .card h3 { margin: 0 0 8px; font-size: 1.05rem; }
-  .card p { margin: 0; color: var(--text-dim); font-size: 0.92rem; line-height: 1.5; }
-  .card.premium { border-color: rgba(255,203,107,0.4); }
-  .card.premium .badge { background: linear-gradient(135deg, var(--gold1), var(--gold2)); }
-  .card.premium h3::after {
-    content: "PREMIUM";
-    display: inline-block;
-    margin-left: 8px;
-    font-size: 0.62rem;
-    font-weight: 800;
-    letter-spacing: 0.06em;
-    color: #2b1a05;
-    background: linear-gradient(90deg, var(--gold1), var(--gold2));
-    padding: 3px 7px;
-    border-radius: 6px;
-    vertical-align: middle;
-  }
-
-  /* Safety */
-  .safety {
-    background: linear-gradient(135deg, rgba(255,107,107,0.12), rgba(255,158,94,0.08));
-    border: 1px solid rgba(255,158,94,0.3);
-    border-radius: 18px;
-    padding: 26px 28px;
-  }
-  .safety h2 { color: #FFC29B; }
-  .safety p { color: var(--text-dim); line-height: 1.6; margin: 0; }
-
-  footer {
-    padding: 40px 24px 56px;
-    text-align: center;
-    color: var(--text-dim);
-    font-size: 0.88rem;
-  }
-  footer a { color: var(--accent); text-decoration: none; }
-  footer a:hover { text-decoration: underline; }
-  footer .links { margin-bottom: 10px; }
-  footer .links span { margin: 0 10px; opacity: 0.3; }
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <img class="icon" src="assets/app-icon.png" alt="Breath Hold Trainer app icon">
-  <h1>Breath Hold Trainer</h1>
-  <p class="tagline">
-    Your personal apnea training companion — structured CO₂/O₂ tables, guided
-    lung warmups, benchmark assessments, and land &amp; pool workouts, all in
-    one app.
-  </p>
-  <div class="store-row">
+<nav aria-label="Main">
+  <a href="#top" aria-label="Breath Hold Trainer, top of page"><img src="assets/app-icon.png" alt="" width="44" height="44"></a>
+  <a href="#tables">Tables</a>
+  <a href="#workouts">Workouts</a>
+  <a class="opt" href="#features">Features</a>
+  <a class="opt" href="#updates">Updates</a>
+  <a href="#safety">Safety</a>
+</nav>
+
+<header class="hero" id="top">
+  <h1><span>Breath</span> <span>Hold</span> <span>Trainer</span></h1>
+  <img class="hero-photo" src="assets/photos/hero.webp" alt="An athlete walks along the bottom of a pool on one breath, a dumbbell in each hand" width="1170" height="1462">
+  <div class="hero-foot">
+    <p class="tagline">CO₂ and O₂ tables, lung warmups, assessments, and land and pool workouts in one app.</p>
+    <div class="store-row">
     <a class="store-badge" href="https://apps.apple.com/app/id6501970723" target="_blank" rel="noopener" aria-label="Download on the App Store">
-      <svg class="store-badge__logo" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
         <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 8.87 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.35 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
       </svg>
-      <span class="store-badge__text">
+      <span>
         <small>Download on the</small>
         <strong>App Store</strong>
       </span>
     </a>
     <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.deependwill.breathholdtrainer" target="_blank" rel="noopener" aria-label="Get it on Google Play">
-      <svg class="store-badge__logo" viewBox="0 0 512 512" aria-hidden="true">
+      <svg viewBox="0 0 512 512" aria-hidden="true">
         <path fill="#00d7fe" d="M47.7 24.3c-4.7 4.9-7.4 12.6-7.4 22.5v418.4c0 9.9 2.7 17.6 7.4 22.5l1.4 1.4 234.3-234.3v-5.5L49.1 22.9z"/>
         <path fill="#00f076" d="M361 342.9l-78.1-78.1v-5.5l78.1-78.1 1.8 1 92.5 52.6c26.4 15 26.4 39.6 0 54.6L363 342z"/>
         <path fill="#fd3a44" d="M363 342 282.9 262 47.7 497.1c8.7 9.2 23.1 10.4 39.3 1.2L363 342z"/>
         <path fill="#feba0f" d="M363 182 87 25.7C70.8 16.5 56.4 17.7 47.7 26.9L282.9 262z"/>
       </svg>
-      <span class="store-badge__text">
+      <span>
         <small>Get it on</small>
         <strong>Google Play</strong>
       </span>
     </a>
   </div>
-
-  <div class="hero-shots">
-    <div class="phone side left">
-      <img src="assets/screens/custom-table.jpg" alt="Custom Table builder screen" loading="lazy">
-    </div>
-    <div class="phone center">
-      <img src="assets/screens/home.jpg" alt="Breath Hold Trainer home screen" loading="lazy">
-    </div>
-    <div class="phone side right">
-      <img src="assets/screens/pool-wod.jpg" alt="Pool WOD Generator screen" loading="lazy">
-    </div>
   </div>
 </header>
 
-<section id="features">
+<main>
+<section class="band tables" id="tables">
   <div class="wrap">
-    <h2>Everything you need to train</h2>
-    <p class="section-sub">
-      From your first breath hold to a full custom training program.
-    </p>
-    <div class="grid">
-      <div class="card">
-        <div class="badge">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 11.6A2 2 0 1 1 14 15H2"/><path d="M17.7 6.7A2.5 2.5 0 1 1 19.5 11H2"/></svg>
+    <h2>Your max sets the table</h2>
+    <p class="lead">The app turns your best breath hold into a full training table. Move the slider to see the rounds you would get.</p>
+    <div class="builder">
+      <div>
+        <div class="seg" role="group" aria-label="Table type">
+          <button type="button" id="t-co2" aria-pressed="true">CO₂ table</button>
+          <button type="button" id="t-o2" aria-pressed="false">O₂ table</button>
         </div>
-        <h3>Lung Warmups</h3>
-        <p>Six guided breathing exercises — Box, Triangle, Resonance, Power
-          Breathing, Gradual Static, and Breath Hold Ladder — to prepare your
-          lungs and body before training.</p>
+        <p class="explain" id="explain"></p>
+        <label class="field" for="max"><span>Your max breath hold <output id="max-out" for="max"></output></span>
+          <input type="range" id="max" min="30" max="300" step="5" value="120"></label>
+        <label class="field" for="rounds"><span>Rounds <output id="rounds-out" for="rounds"></output></span>
+          <input type="range" id="rounds" min="3" max="12" step="1" value="8"></label>
       </div>
-      <div class="card">
-        <div class="badge">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h6a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z"/><path d="M9 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3"/><path d="M9 12h6"/><path d="M9 16h4"/></svg>
+      <div id="run">
+        <div class="readout">
+          <div class="clock" id="clock"></div>
+          <p class="phase"><span id="phase"></span><small id="sub"></small></p>
+          <button class="play" type="button" id="play">Play it at 40× speed</button>
         </div>
-        <h3>Assessments</h3>
-        <p>Establish your benchmark with Static Baseline, Dynamic Apnea, the
-          BOLT Test, and Max Exhale — the numbers your training tables are
-          built from.</p>
+        <ol class="lanes" id="lanes"></ol>
+        <p class="key"><span>Hold</span><span>Recover</span></p>
       </div>
-      <div class="card">
-        <div class="badge">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 16 14"/></svg>
-        </div>
-        <h3>CO₂ &amp; O₂ Tables</h3>
-        <p>Classic structured tables that scale to your max breath hold —
-          shrinking recovery to build CO₂ tolerance, or climbing holds to
-          push your O₂ efficiency.</p>
-      </div>
-      <div class="card premium">
-        <div class="badge">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
-        </div>
-        <h3>Custom Tables</h3>
-        <p>Build your own hold/recovery tables from a template or from
-          scratch — drag the bars, tap to type exact values, and save your
-          favorites to run anytime.</p>
-      </div>
-      <div class="card premium">
-        <div class="badge">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20 8.5 8.5 12.5 15.5 15.5 10.5 22 20z"/></svg>
-        </div>
-        <h3>Land WOD Generator</h3>
-        <p>Auto-generated bodyweight &amp; sandbag workouts that weave in
-          breath-hold work, tuned to your chosen time and difficulty.</p>
-      </div>
-      <div class="card premium">
-        <div class="badge">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7c1.7 0 1.7-2 3.4-2s1.7 2 3.4 2 1.7-2 3.4-2 1.7 2 3.4 2 1.7-2 3.4-2 1.7 2 3.4 2"/><path d="M2 13c1.7 0 1.7-2 3.4-2s1.7 2 3.4 2 1.7-2 3.4-2 1.7 2 3.4 2 1.7-2 3.4-2 1.7 2 3.4 2"/><path d="M2 19c1.7 0 1.7-2 3.4-2s1.7 2 3.4 2 1.7-2 3.4-2 1.7 2 3.4 2 1.7-2 3.4-2 1.7 2 3.4 2"/></svg>
-        </div>
-        <h3>Pool WOD Generator</h3>
-        <p>Aquatic workouts built around underwater crossovers, bobs, and
-          sandbag drills — real variety, every session.</p>
-      </div>
-      <div class="card">
-        <div class="badge">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-        </div>
-        <h3>Training Log &amp; Progress</h3>
-        <p>Every session tracked with a heatmap calendar, progress charts,
-          and your personal records surfaced automatically.</p>
-      </div>
-      <div class="card">
-        <div class="badge">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="20" height="10" rx="5"/><line x1="6" y1="11" x2="6" y2="15"/><line x1="4" y1="13" x2="8" y2="13"/><circle cx="15.5" cy="11.5" r="1"/><circle cx="18.5" cy="14.5" r="1"/></svg>
-        </div>
-        <h3>H2O Game</h3>
-        <p>A playful underwater mini-game to make practicing your breath
-          hold a little more fun.</p>
-      </div>
+    </div>
+    <p class="lead">This is a preview of the format, not a coached session. Read <a href="#safety">how to train safely</a> before you hold your breath.</p>
+  </div>
+</section>
+
+<section class="work" id="workouts" aria-label="Workouts">
+  <article class="w-pool">
+    <img src="assets/photos/sandbag.webp" alt="An athlete carries a sandbag across the pool floor" loading="lazy">
+    <h2>Pool WOD generator</h2>
+    <p>Workouts built from underwater crossovers, bobs and sandbag drills, solo or with a partner.</p>
+    <span class="premium">Premium</span>
+    <div class="wod">
+      <h3>12 min AMRAP</h3>
+      <ul><li>8 air squats</li><li>25yd underwater crossover, arms only</li><li>10 leg lifts</li><li>4 burpee bottom outs</li><li>25yd U-boats</li></ul>
+    </div>
+  </article>
+  <article class="w-land">
+    <h2>Land WOD generator</h2>
+    <p>Bodyweight and sandbag workouts with breath-hold work woven in, tuned to your time and difficulty.</p>
+    <span class="premium">Premium</span>
+    <div class="wod">
+      <h3>5 rounds for time</h3>
+      <ul><li>6 sandbag cleans</li><li>50yd apnea bear crawl</li><li>15 sit-outs</li><li>30yd apnea walk</li></ul>
+    </div>
+  </article>
+  <article class="w-deck">
+    <h2>Deck of the Deep</h2>
+    <p>One breath hold, one shuffled deck. The suit is the exercise and the number is the reps. Done on land.</p>
+    <div class="draw">
+      <div class="stack" id="stack"></div>
+      <p class="reps" id="reps" aria-live="polite"></p>
+      <button class="solid" type="button" id="draw">Draw a card</button>
+    </div>
+  </article>
+</section>
+
+<section class="band" id="features">
+  <div class="wrap kit">
+    <div class="kit-photo"><img src="assets/photos/dumbbell-walk.webp" alt="An athlete lifts a dumbbell from the pool floor" loading="lazy"></div>
+    <div>
+      <h2>Warm up, test, train, track</h2>
+      <dl>
+        <div><span class="n" aria-hidden="true">7</span><dt>Seven lung warmups</dt><dd>Box, Triangle, Resonance, Power Breathing, Gradual Static, Breath Hold Ladder and Uncertain Breath Hold.</dd></div>
+        <div><span class="n" aria-hidden="true">5</span><dt>Five breath assessments</dt><dd>Static Baseline, Dynamic Apnea, BOLT, Max Exhale and Empty Lung Hold. Your max sets your training tables.</dd></div>
+        <div><span class="n" aria-hidden="true">3</span><dt>Three pool tests</dt><dd>4×25 underwater swim, 8×25 apnea freestyle and 10×25 swim + burpees, timed or logged by hand.</dd></div>
+        <div><span class="n" aria-hidden="true"><svg viewBox="0 0 54 54" fill="currentColor"><path d="M4 26h8v24H4zM16 14h8v36h-8zM30 32h8v18h-8zM42 4h8v46h-8z"/></svg></span><dt>Custom tables <span class="premium">Premium</span></dt><dd>Start from a template or from scratch, drag the bars, type exact values and save your favorites.</dd></div>
+        <div><span class="n" aria-hidden="true"><svg viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="9"><path d="M3 44 19 26l11 10L50 10"/></svg></span><dt>Training log and streaks</dt><dd>A heatmap calendar, progress charts, first-contraction tracking and personal records, with a streak for showing up.</dd></div>
+        <div><span class="n" aria-hidden="true"><svg viewBox="0 0 54 54" fill="currentColor"><path d="M4 6h20v42H4zM30 6h20v42H30z"/></svg></span><dt>Movement library</dt><dd>A how-to for every movement in the app. The app runs in English, Spanish, French, Portuguese and German.</dd></div>
+      </dl>
     </div>
   </div>
 </section>
 
-<section id="screens">
-  <div class="wrap">
-    <h2>See it in action</h2>
-    <p class="section-sub">A look inside the app.</p>
-    <div class="gallery">
-      <figure>
-        <div class="phone"><img src="assets/screens/box-breathing.jpg" alt="Box Breathing warmup" loading="lazy"></div>
-        <figcaption>Lung Warmups</figcaption>
-      </figure>
-      <figure>
-        <div class="phone"><img src="assets/screens/land-wod.jpg" alt="Land WOD Generator" loading="lazy"></div>
-        <figcaption>Land WOD Generator</figcaption>
-      </figure>
-      <figure>
-        <div class="phone"><img src="assets/screens/training-log.jpg" alt="Training Log" loading="lazy"></div>
-        <figcaption>Training Log &amp; Progress</figcaption>
-      </figure>
-      <figure>
-        <div class="phone"><img src="assets/screens/deck-of-the-deep.jpg" alt="Deck of the Deep workout" loading="lazy"></div>
-        <figcaption>Deck of the Deep</figcaption>
-      </figure>
+<section class="band screens" id="screens">
+  <div class="wrap"><h2>Inside the app</h2></div>
+  <div class="reel" tabindex="0" role="group" aria-label="App screenshots">
+    <figure><div class="phone"><img src="assets/screens/home.jpg" alt="Home screen with the training menu" loading="lazy"></div><figcaption>Home</figcaption></figure>
+    <figure><div class="phone"><img src="assets/screens/box-breathing.jpg" alt="Box Breathing warmup" loading="lazy"></div><figcaption>Box Breathing</figcaption></figure>
+    <figure><div class="phone"><img src="assets/screens/custom-table.jpg" alt="Custom table builder with draggable bars" loading="lazy"></div><figcaption>Custom tables</figcaption></figure>
+    <figure><div class="phone"><img src="assets/screens/pool-wod.jpg" alt="Pool WOD generator" loading="lazy"></div><figcaption>Pool WOD</figcaption></figure>
+    <figure><div class="phone"><img src="assets/screens/land-wod.jpg" alt="Land WOD generator" loading="lazy"></div><figcaption>Land WOD</figcaption></figure>
+    <figure><div class="phone"><img src="assets/screens/deck-of-the-deep.jpg" alt="Deck of the Deep workout" loading="lazy"></div><figcaption>Deck of the Deep</figcaption></figure>
+    <figure><div class="phone"><img src="assets/screens/training-log.jpg" alt="Training log with a heatmap calendar" loading="lazy"></div><figcaption>Training log</figcaption></figure>
+  </div>
+</section>
+
+<section class="game" id="game">
+  <img src="assets/photos/h2o-game.webp" alt="Pixel-art swimmer and a sea lion in a rocky cove, from the H2O Game" loading="lazy">
+  <div>
+    <h2>There’s a game in here too</h2>
+    <p>The H2O Game is an underwater adventure inside the app. Max Breath Hold mode uses your real personal best as the target, and high scores keep you coming back.</p>
+  </div>
+</section>
+
+<section class="band safety" id="safety">
+  <div class="wrap sign">
+    <div class="tiles" aria-hidden="true"><span>N</span><span>E</span><span>V</span><span>E</span><span>R</span><span>A</span><span>L</span><span>O</span><span>N</span><span>E</span><span class="r"></span><span class="r"></span><span class="r"></span><span class="r"></span><span class="r"></span></div>
+    <div>
+      <h2>Never train breath holds alone</h2>
+      <p>Breath hold training carries real risk, especially in water. Always have a trained buddy present for any water-based session, and consult a healthcare professional before starting.</p>
+      <p>Breath Hold Trainer includes safety guidance throughout the app. Please read and follow it.</p>
     </div>
   </div>
 </section>
 
-<section id="updates">
+<section class="band" id="updates">
   <div class="wrap">
     <h2>Update history</h2>
-    <p class="section-sub">Every major release, straight from the changelog.</p>
+    <p class="lead">Every major release, straight from the changelog.</p>
     <div class="updates-panel">
 
       <div class="update-row">
@@ -831,29 +824,143 @@
   </div>
 </section>
 
-<section id="safety">
+<section class="band close" id="download">
+  <img src="assets/photos/crossover.webp" alt="A swimmer glides underwater along the pool floor" loading="lazy">
   <div class="wrap">
-    <div class="safety">
-      <h2>Train safely</h2>
-      <p>
-        Breath hold training carries real risk, especially in water. Never
-        train breath holds alone, always have a trained buddy present for
-        any water-based session, and consult a healthcare professional
-        before starting. Breath Hold Trainer includes safety guidance
-        throughout the app — please read and follow it.
-      </p>
-    </div>
+    <h2>Find your max. Then train it.</h2>
+    <div class="store-row">
+    <a class="store-badge" href="https://apps.apple.com/app/id6501970723" target="_blank" rel="noopener" aria-label="Download on the App Store">
+      <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
+        <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 8.87 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.35 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
+      </svg>
+      <span>
+        <small>Download on the</small>
+        <strong>App Store</strong>
+      </span>
+    </a>
+    <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.deependwill.breathholdtrainer" target="_blank" rel="noopener" aria-label="Get it on Google Play">
+      <svg viewBox="0 0 512 512" aria-hidden="true">
+        <path fill="#00d7fe" d="M47.7 24.3c-4.7 4.9-7.4 12.6-7.4 22.5v418.4c0 9.9 2.7 17.6 7.4 22.5l1.4 1.4 234.3-234.3v-5.5L49.1 22.9z"/>
+        <path fill="#00f076" d="M361 342.9l-78.1-78.1v-5.5l78.1-78.1 1.8 1 92.5 52.6c26.4 15 26.4 39.6 0 54.6L363 342z"/>
+        <path fill="#fd3a44" d="M363 342 282.9 262 47.7 497.1c8.7 9.2 23.1 10.4 39.3 1.2L363 342z"/>
+        <path fill="#feba0f" d="M363 182 87 25.7C70.8 16.5 56.4 17.7 47.7 26.9L282.9 262z"/>
+      </svg>
+      <span>
+        <small>Get it on</small>
+        <strong>Google Play</strong>
+      </span>
+    </a>
+  </div>
   </div>
 </section>
+</main>
 
 <footer>
-  <div class="links">
-    <a href="https://sightsinsound.com/breath-hold-trainer-privacy/privacy-policy">Privacy Policy</a>
-    <span>·</span>
-    <a href="mailto:sightsinsoundvideo@gmail.com">Contact</a>
-  </div>
   <div>© 2026 Breath Hold Trainer. All rights reserved.</div>
+  <a href="https://sightsinsound.com/breath-hold-trainer-privacy/privacy-policy">Privacy Policy</a>
+  <a href="mailto:sightsinsoundvideo@gmail.com">Contact</a>
 </footer>
 
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const SPEED = 40;
+  const REST = 120, LAST_REST = 5;   // the app's default recovery slider and CO2 floor
+  let type = 'co2', steps = [], total = 0, at = 0, raf = 0, last = 0;
+
+  // Same maths as the app's CO2 and O2 training screens.
+  function schedule(max, n) {
+    return Array.from({ length: n }, (_, i) => type === 'co2'
+      ? { hold: Math.round(max / 2), rest: i < n - 1 ? Math.round(REST - (REST - LAST_REST) / (n - 2) * i) : 0 }
+      : { hold: Math.round(max * Math.round(30 + 55 * i / (n - 1)) / 100), rest: i < n - 1 ? REST : 0 });
+  }
+
+  function build() {
+    stop();
+    const max = +$('max').value, n = +$('rounds').value, rows = schedule(max, n);
+    for (const r of [$('max'), $('rounds')]) r.style.setProperty('--fill', (r.value - r.min) / (r.max - r.min) * 100 + '%');
+    $('max').setAttribute('aria-valuetext', mmss(max));
+    $('max-out').textContent = mmss(max);
+    $('rounds-out').textContent = n;
+    $('explain').textContent = type === 'co2'
+      ? 'Holds stay at half your max. Recovery shrinks from 2:00 to 0:05, so carbon dioxide builds and you get used to it.'
+      : 'Recovery stays at 2:00. Holds climb from 30% to 85% of your max, so each round runs on less oxygen.';
+    const widest = Math.max(...rows.map(r => r.hold + r.rest));
+    const bar = (sec, cls) => {
+      const w = sec / widest * 100;
+      return `<span class="bar ${cls}${w < 15 ? ' tiny' : ''}" style="flex-basis:calc(${w}% - 3px)"><i>${mmss(sec)}</i></span>`;
+    };
+    $('lanes').innerHTML = rows.map((r, i) =>
+      `<li><b>${i + 1}</b><div class="lane">${bar(r.hold, 'hold')}${r.rest ? bar(r.rest, 'rest') : ''}</div></li>`).join('');
+    const bars = [...$('lanes').querySelectorAll('.bar')];
+    steps = rows.flatMap((r, i) => [{ k: 'hold', s: r.hold, i }, ...(r.rest ? [{ k: 'rest', s: r.rest, i }] : [])])
+      .map((s, j) => ({ ...s, el: bars[j] }));
+    total = steps.reduce((a, s) => a + s.s, 0);
+    at = 0;
+    idle();
+  }
+
+  function idle() {
+    $('run').className = '';
+    $('clock').textContent = mmss(total);
+    $('phase').textContent = 'Total time';
+    $('sub').textContent = `${mmss(steps.reduce((a, s) => a + (s.k === 'hold' ? s.s : 0), 0))} of it on a hold`;
+    for (const s of steps) { s.el.classList.remove('on', 'done'); s.el.style.removeProperty('--left'); }
+  }
+
+  function frame(now) {
+    at += Math.min(now - last, 100) / 1000 * SPEED;
+    last = now;
+    if (at >= total) { stop(); at = 0; idle(); return; }
+    let t = at, cur;
+    for (const s of steps) {
+      const left = Math.min(1, Math.max(0, 1 - t / s.s));
+      s.el.style.setProperty('--left', left);
+      s.el.classList.toggle('done', left === 0);
+      s.el.classList.toggle('on', !cur && left > 0);
+      if (!cur && t < s.s) { cur = s; $('clock').textContent = mmss(Math.ceil(s.s - t)); }
+      t -= s.s;
+    }
+    $('run').className = 'running is-' + cur.k;
+    $('phase').textContent = cur.k === 'hold' ? 'Hold' : 'Recover';
+    $('sub').textContent = `Round ${cur.i + 1} of ${$('rounds').value}`;
+    raf = requestAnimationFrame(frame);
+  }
+  function start() { last = performance.now(); raf = requestAnimationFrame(frame); $('play').textContent = 'Pause'; }
+  function stop() { cancelAnimationFrame(raf); raf = 0; $('play').textContent = `Play it at ${SPEED}× speed`; }
+
+  $('play').onclick = () => raf ? stop() : start();
+  $('max').oninput = $('rounds').oninput = build;
+  for (const t of ['co2', 'o2']) $('t-' + t).onclick = () => {
+    type = t;
+    $('t-co2').setAttribute('aria-pressed', t === 'co2');
+    $('t-o2').setAttribute('aria-pressed', t === 'o2');
+    build();
+  };
+  build();
+
+  // Deck of the Deep: suit = exercise, number = reps (as in the app)
+  const cards = [['nine_of_hearts', '9 squats'], ['ten_of_clubs', '10 push-ups'], ['four_of_hearts', '4 squats'],
+    ['seven_of_spades', '7 burpees'], ['six_of_diamonds', '6 jumping jacks'], ['five_of_spades', '5 burpees']];
+  let top = 2;
+  const card = i => {
+    const img = new Image();
+    img.src = `assets/cards/${cards[i % cards.length][0]}.webp`;
+    img.alt = '';
+    return img;
+  };
+  for (let i = 0; i <= top; i++) $('stack').append(card(i));
+  $('reps').textContent = cards[top][1];
+  $('draw').onclick = () => {
+    top = (top + 1) % cards.length;
+    const c = card(top);
+    c.className = 'deal';
+    $('stack').firstChild.remove();
+    $('stack').append(c);
+    $('reps').textContent = cards[top][1];
+  };
+}
+</script>
 </body>
 </html>
